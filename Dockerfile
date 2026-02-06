@@ -2,7 +2,7 @@ FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    TZ=Asia/Shanghai \
+    TZ=Asia/Jakarta \
     # 把 uv 包安装到系统 Python 环境
     UV_PROJECT_ENVIRONMENT=/opt/venv
 

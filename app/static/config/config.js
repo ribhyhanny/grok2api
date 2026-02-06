@@ -31,60 +31,60 @@ const NUMERIC_FIELDS = new Set([
 
 const LOCALE_MAP = {
   "app": {
-    "label": "应用设置",
-    "api_key": { title: "API 密钥", desc: "调用 Grok2API 服务的 Token（可选）。" },
-    "app_key": { title: "后台密码", desc: "登录 Grok2API 管理后台的密码（必填）。" },
-    "app_url": { title: "应用地址", desc: "当前 Grok2API 服务的外部访问 URL，用于文件链接访问。" },
-    "image_format": { title: "图片格式", desc: "生成的图片格式（url 或 base64）。" },
-    "video_format": { title: "视频格式", desc: "生成的视频格式（html 或 url，url 为处理后的链接）。" }
+    "label": "App Settings",
+    "api_key": { title: "API Key", desc: "Token for calling the Grok2API service (optional)." },
+    "app_key": { title: "Admin Password", desc: "Password for the Grok2API admin panel (required)." },
+    "app_url": { title: "App URL", desc: "External access URL for the Grok2API service, used for file link access." },
+    "image_format": { title: "Image Format", desc: "Generated image format (url or base64)." },
+    "video_format": { title: "Video Format", desc: "Generated video format (html or url; url is a processed link)." }
   },
   "grok": {
-    "label": "Grok 设置",
-    "temporary": { title: "临时对话", desc: "是否启用临时对话模式。" },
-    "stream": { title: "流式响应", desc: "是否默认启用流式输出。" },
-    "thinking": { title: "思维链", desc: "是否启用模型思维链输出。" },
-    "dynamic_statsig": { title: "动态指纹", desc: "是否启用动态生成 Statsig 值。" },
-    "filter_tags": { title: "过滤标签", desc: "自动过滤 Grok 响应中的特殊标签。" },
-    "timeout": { title: "超时时间", desc: "请求 Grok 服务的超时时间（秒）。" },
-    "base_proxy_url": { title: "基础代理 URL", desc: "代理请求到 Grok 官网的基础服务地址。" },
-    "asset_proxy_url": { title: "资源代理 URL", desc: "代理请求到 Grok 官网的静态资源（图片/视频）地址。" },
-    "cf_clearance": { title: "CF Clearance", desc: "Cloudflare 验证 Cookie，用于验证 Cloudflare 的验证。" },
-    "max_retry": { title: "最大重试", desc: "请求 Grok 服务失败时的最大重试次数。" },
-    "retry_status_codes": { title: "重试状态码", desc: "触发重试的 HTTP 状态码列表。" },
-    "retry_backoff_base": { title: "退避基数", desc: "重试退避的基础延迟（秒）。" },
-    "retry_backoff_factor": { title: "退避倍率", desc: "重试退避的指数放大系数。" },
-    "retry_backoff_max": { title: "退避上限", desc: "单次重试等待的最大延迟（秒）。" },
-    "retry_budget": { title: "退避预算", desc: "单次请求的最大重试总耗时（秒）。" },
-    "stream_idle_timeout": { title: "流空闲超时", desc: "流式响应空闲超时（秒），超过将断开。" },
-    "video_idle_timeout": { title: "视频空闲超时", desc: "视频生成空闲超时（秒），超过将断开。" }
+    "label": "Grok Settings",
+    "temporary": { title: "Temporary Chat", desc: "Whether to enable temporary chat mode." },
+    "stream": { title: "Streaming Response", desc: "Whether to enable streaming output by default." },
+    "thinking": { title: "Chain of Thought", desc: "Whether to enable model chain-of-thought output." },
+    "dynamic_statsig": { title: "Dynamic Fingerprint", desc: "Whether to enable dynamic Statsig value generation." },
+    "filter_tags": { title: "Filter Tags", desc: "Automatically filter special tags in Grok responses." },
+    "timeout": { title: "Timeout", desc: "Timeout for Grok service requests (seconds)." },
+    "base_proxy_url": { title: "Base Proxy URL", desc: "Base proxy address for requests to the Grok website." },
+    "asset_proxy_url": { title: "Asset Proxy URL", desc: "Proxy address for static resources (images/videos) from the Grok website." },
+    "cf_clearance": { title: "CF Clearance", desc: "Cloudflare verification cookie for passing Cloudflare checks." },
+    "max_retry": { title: "Max Retries", desc: "Maximum number of retries when Grok service requests fail." },
+    "retry_status_codes": { title: "Retry Status Codes", desc: "List of HTTP status codes that trigger a retry." },
+    "retry_backoff_base": { title: "Backoff Base", desc: "Base delay for retry backoff (seconds)." },
+    "retry_backoff_factor": { title: "Backoff Factor", desc: "Exponential multiplier for retry backoff." },
+    "retry_backoff_max": { title: "Backoff Max", desc: "Maximum delay for a single retry wait (seconds)." },
+    "retry_budget": { title: "Backoff Budget", desc: "Maximum total retry time for a single request (seconds)." },
+    "stream_idle_timeout": { title: "Stream Idle Timeout", desc: "Streaming response idle timeout (seconds); connection is dropped when exceeded." },
+    "video_idle_timeout": { title: "Video Idle Timeout", desc: "Video generation idle timeout (seconds); connection is dropped when exceeded." }
   },
   "token": {
-    "label": "Token 池设置",
-    "auto_refresh": { title: "自动刷新", desc: "是否开启 Token 自动刷新机制。" },
-    "refresh_interval_hours": { title: "刷新间隔", desc: "Token 刷新的时间间隔（小时）。" },
-    "super_refresh_interval_hours": { title: "Super 刷新间隔", desc: "Super Token 刷新的时间间隔（小时）。" },
-    "fail_threshold": { title: "失败阈值", desc: "单个 Token 连续失败多少次后被标记为不可用。" },
-    "save_delay_ms": { title: "保存延迟", desc: "Token 变更合并写入的延迟（毫秒）。" },
-    "reload_interval_sec": { title: "一致性刷新", desc: "多 worker 场景下 Token 状态刷新间隔（秒）。" }
+    "label": "Token Pool Settings",
+    "auto_refresh": { title: "Auto Refresh", desc: "Whether to enable automatic token refresh." },
+    "refresh_interval_hours": { title: "Refresh Interval", desc: "Token refresh interval (hours)." },
+    "super_refresh_interval_hours": { title: "Super Refresh Interval", desc: "Super token refresh interval (hours)." },
+    "fail_threshold": { title: "Fail Threshold", desc: "Number of consecutive failures before a token is marked as unavailable." },
+    "save_delay_ms": { title: "Save Delay", desc: "Delay for batching token changes before writing (milliseconds)." },
+    "reload_interval_sec": { title: "Consistency Reload", desc: "Token state reload interval for multi-worker scenarios (seconds)." }
   },
   "cache": {
-    "label": "缓存设置",
-    "enable_auto_clean": { title: "自动清理", desc: "是否启用缓存自动清理，开启后按上限自动回收。" },
-    "limit_mb": { title: "清理阈值", desc: "缓存大小阈值（MB），超过阈值会触发清理。" }
+    "label": "Cache Settings",
+    "enable_auto_clean": { title: "Auto Clean", desc: "Whether to enable automatic cache cleanup; when enabled, old entries are reclaimed at the limit." },
+    "limit_mb": { title: "Cleanup Threshold", desc: "Cache size threshold (MB); cleanup is triggered when exceeded." }
   },
   "performance": {
-    "label": "并发性能",
-    "media_max_concurrent": { title: "Media 并发上限", desc: "视频/媒体生成请求的并发上限。推荐 50。" },
-    "nsfw_max_concurrent": { title: "NSFW 开启并发上限", desc: "批量开启 NSFW 模式时的并发请求上限。推荐 10。" },
-    "nsfw_batch_size": { title: "NSFW 开启批量大小", desc: "批量开启 NSFW 模式的单批处理数量。推荐 50。" },
-    "nsfw_max_tokens": { title: "NSFW 开启最大数量", desc: "单次批量开启 NSFW 的 Token 数量上限，防止误操作。推荐 1000。" },
-    "usage_max_concurrent": { title: "Token 刷新并发上限", desc: "批量刷新 Token 用量时的并发请求上限。推荐 25。" },
-    "usage_batch_size": { title: "Token 刷新批次大小", desc: "批量刷新 Token 用量的单批处理数量。推荐 50。" },
-    "usage_max_tokens": { title: "Token 刷新最大数量", desc: "单次批量刷新 Token 用量时的处理数量上限。推荐 1000。" },
-    "assets_max_concurrent": { title: "Assets 处理并发上限", desc: "批量查找/删除资产时的并发请求上限。推荐 25。" },
-    "assets_batch_size": { title: "Assets 处理批次大小", desc: "批量查找/删除资产时的单批处理数量。推荐 10。" },
-    "assets_max_tokens": { title: "Assets 处理最大数量", desc: "单次批量查找/删除资产时的处理数量上限。推荐 1000。" },
-    "assets_delete_batch_size": { title: "Assets 单账号删除批量大小", desc: "单账号批量删除资产时的单批并发数量。推荐 10。" }
+    "label": "Concurrency & Performance",
+    "media_max_concurrent": { title: "Media Max Concurrent", desc: "Max concurrent requests for video/media generation. Recommended: 50." },
+    "nsfw_max_concurrent": { title: "NSFW Enable Max Concurrent", desc: "Max concurrent requests when batch-enabling NSFW mode. Recommended: 10." },
+    "nsfw_batch_size": { title: "NSFW Enable Batch Size", desc: "Batch size for enabling NSFW mode. Recommended: 50." },
+    "nsfw_max_tokens": { title: "NSFW Enable Max Tokens", desc: "Max number of tokens per batch NSFW enable to prevent accidental operations. Recommended: 1000." },
+    "usage_max_concurrent": { title: "Token Refresh Max Concurrent", desc: "Max concurrent requests when batch-refreshing token usage. Recommended: 25." },
+    "usage_batch_size": { title: "Token Refresh Batch Size", desc: "Batch size for refreshing token usage. Recommended: 50." },
+    "usage_max_tokens": { title: "Token Refresh Max Tokens", desc: "Max number of tokens per batch usage refresh. Recommended: 1000." },
+    "assets_max_concurrent": { title: "Assets Max Concurrent", desc: "Max concurrent requests when batch finding/deleting assets. Recommended: 25." },
+    "assets_batch_size": { title: "Assets Batch Size", desc: "Batch size for finding/deleting assets. Recommended: 10." },
+    "assets_max_tokens": { title: "Assets Max Tokens", desc: "Max number of tokens per batch asset find/delete. Recommended: 1000." },
+    "assets_delete_batch_size": { title: "Assets Per-Account Delete Batch", desc: "Batch concurrency for deleting assets per account. Recommended: 10." }
   }
 };
 
@@ -96,12 +96,12 @@ function getText(section, key) {
   }
   return {
     title: key.replace(/_/g, ' '),
-    desc: '暂无说明，请参考配置文档。'
+    desc: 'No description available. Please refer to the configuration docs.'
   };
 }
 
 function getSectionLabel(section) {
-  return (LOCALE_MAP[section] && LOCALE_MAP[section].label) || `${section} 设置`;
+  return (LOCALE_MAP[section] && LOCALE_MAP[section].label) || `${section} Settings`;
 }
 
 function sortByOrder(keys, orderMap) {
@@ -217,7 +217,7 @@ async function loadData() {
       logout();
     }
   } catch (e) {
-    showToast('连接失败', 'error');
+    showToast('Connection failed', 'error');
   }
 }
 
@@ -319,7 +319,7 @@ async function saveConfig() {
   const btn = byId('save-btn');
   const originalText = btn.innerText;
   btn.disabled = true;
-  btn.innerText = '保存中...';
+  btn.innerText = 'Saving...';
 
   try {
     const newConfig = typeof structuredClone === 'function'
@@ -335,9 +335,9 @@ async function saveConfig() {
       if (input.type === 'checkbox') {
         val = input.checked;
       } else if (input.dataset.type === 'json') {
-        try { val = JSON.parse(val); } catch (e) { throw new Error(`无效的 JSON: ${getText(s, k).title}`); }
+        try { val = JSON.parse(val); } catch (e) { throw new Error(`Invalid JSON: ${getText(s, k).title}`); }
       } else if (k === 'app_key' && val.trim() === '') {
-        throw new Error('app_key 不能为空（后台密码）');
+        throw new Error('app_key cannot be empty (admin password)');
       } else if (NUMERIC_FIELDS.has(k)) {
         if (val.trim() !== '' && !Number.isNaN(Number(val))) {
           val = Number(val);
@@ -358,19 +358,19 @@ async function saveConfig() {
     });
 
     if (res.ok) {
-      btn.innerText = '成功';
-      showToast('配置已保存', 'success');
+      btn.innerText = 'Saved';
+      showToast('Configuration saved', 'success');
       setTimeout(() => {
         btn.innerText = originalText;
         btn.style.backgroundColor = '';
       }, 2000);
     } else {
-      showToast('保存失败', 'error');
+      showToast('Save failed', 'error');
     }
   } catch (e) {
-    showToast('错误: ' + e.message, 'error');
+    showToast('Error: ' + e.message, 'error');
   } finally {
-    if (btn.innerText === '保存中...') {
+    if (btn.innerText === 'Saving...') {
       btn.disabled = false;
       btn.innerText = originalText;
     } else {

@@ -102,8 +102,8 @@
       return true;
     }
     if (!initLiveKit()) {
-      log('错误: LiveKit SDK 未能正确加载，请刷新页面重试', 'error');
-      toast('LiveKit SDK 加载失败', 'error');
+      log('Error: LiveKit SDK failed to load, please refresh the page', 'error');
+      toast('LiveKit SDK failed to load', 'error');
       return false;
     }
     return true;
@@ -117,9 +117,9 @@
     }
     const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
     const secureHint = window.isSecureContext || isLocalhost
-      ? '请使用最新版浏览器并允许麦克风权限'
-      : '请使用 HTTPS 或在本机 localhost 访问';
-    throw new Error(`当前环境不支持麦克风权限，${secureHint}`);
+      ? 'Please use a modern browser and allow microphone access'
+      : 'Please use HTTPS or access via localhost';
+    throw new Error(`Microphone is not supported in current environment. ${secureHint}`);
   }
 
   async function startSession() {
@@ -130,14 +130,14 @@
     try {
       const apiKey = await ensureApiKey();
       if (apiKey === null) {
-        toast('请先登录后台', 'error');
+        toast('Please login first', 'error');
         return;
       }
 
       startBtn.disabled = true;
       updateMeta();
-      setStatus('connecting', '正在连接');
-      log('正在获取 Token...');
+      setStatus('connecting', 'Connecting');
+      log('Fetching token...');
 
       const params = new URLSearchParams({
         voice: voiceSelect.value,
@@ -152,21 +152,21 @@
       });
 
       if (!response.ok) {
-        throw new Error(`获取 Token 失败: ${response.status}`);
+        throw new Error(`Failed to get token: ${response.status}`);
       }
 
       const { token, url } = await response.json();
-      log(`获取 Token 成功 (${voiceSelect.value}, ${personalitySelect.value}, ${speedRange.value}x)`);
+      log(`Token obtained (${voiceSelect.value}, ${personalitySelect.value}, ${speedRange.value}x)`);
 
       room = new Room({
         adaptiveStream: true,
         dynacast: true
       });
 
-      room.on(RoomEvent.ParticipantConnected, (p) => log(`参与者已连接: ${p.identity}`));
-      room.on(RoomEvent.ParticipantDisconnected, (p) => log(`参与者已断开: ${p.identity}`));
+      room.on(RoomEvent.ParticipantConnected, (p) => log(`Participant connected: ${p.identity}`));
+      room.on(RoomEvent.ParticipantDisconnected, (p) => log(`Participant disconnected: ${p.identity}`));
       room.on(RoomEvent.TrackSubscribed, (track) => {
-        log(`订阅音轨: ${track.kind}`);
+        log(`Track subscribed: ${track.kind}`);
         if (track.kind === Track.Kind.Audio) {
           const element = track.attach();
           if (audioRoot) {
@@ -178,29 +178,29 @@
       });
 
       room.on(RoomEvent.Disconnected, () => {
-        log('已断开连接');
+        log('Disconnected');
         resetUI();
       });
 
       await room.connect(url, token);
-      log('已连接到 LiveKit 服务器');
+      log('Connected to LiveKit server');
 
-      setStatus('connected', '通话中');
+      setStatus('connected', 'In Call');
       setButtons(true);
 
-      log('正在开启麦克风...');
+      log('Opening microphone...');
       ensureMicSupport();
       const tracks = await createLocalTracks({ audio: true, video: false });
       for (const track of tracks) {
         await room.localParticipant.publishTrack(track);
       }
-      log('语音已开启');
-      toast('语音连接成功', 'success');
+      log('Voice enabled');
+      toast('Voice connected', 'success');
     } catch (err) {
-      const message = err && err.message ? err.message : '连接失败';
-      log(`错误: ${message}`, 'error');
+      const message = err && err.message ? err.message : 'Connection failed';
+      log(`Error: ${message}`, 'error');
       toast(message, 'error');
-      setStatus('error', '连接错误');
+      setStatus('error', 'Connection Error');
       startBtn.disabled = false;
     }
   }
@@ -213,7 +213,7 @@
   }
 
   function resetUI() {
-    setStatus('', '未连接');
+    setStatus('', 'Disconnected');
     setButtons(false);
     if (audioRoot) {
       audioRoot.innerHTML = '';
@@ -235,9 +235,9 @@
       .join('\n');
     try {
       await navigator.clipboard.writeText(lines);
-      toast('日志已复制', 'success');
+      toast('Log copied', 'success');
     } catch (err) {
-      toast('复制失败，请手动选择', 'error');
+      toast('Copy failed, please select manually', 'error');
     }
   }
 
